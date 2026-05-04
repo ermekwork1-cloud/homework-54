@@ -182,3 +182,34 @@
     border-right-color: var(--border);
   }
 }
+
+.Cell {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #777;
+}
+
+.Cell.open {
+  background: white;
+}
+
+.Cell.close {
+  background: gray;
+}
+
+.Container {
+  display: grid;
+  grid-template-columns: repeat(6, 60px);
+  gap: 5px;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}

@@ -1,32 +1,67 @@
 import './App.css'
-import { useState } from "react";
+import type {ItemsProps} from "./types";
+import {useState} from "react";
+import BoardGames from "./components/BoardGames.tsx";
+import Counter from "./components/Counter.tsx";
+import Button from "./components/Buttons.tsx";
 
-interface Props {
-  hasItem: boolean
-  clicked: boolean
+const createCells = () => {
+  const cellArray:ItemsProps[] = [];
+  for (let i = 0; i < 36; i++) {
+    cellArray.push({
+      hasItem: false,
+      clicked: false,
+      id: crypto.randomUUID(),
+    });
+  }
+  const randomNumber:number = Math.floor(Math.random() * 36);
+  cellArray[randomNumber].hasItem = true;
+  return cellArray;
 }
-
 const App = () => {
-  const cells:Props[] = []
-  const createCell = () => {
-    for (let i = 0; i < 36; i++) {
-        cells.push({
-            hasItem: false,
-            clicked: false
-          })
+
+  const [items, setItems] = useState<ItemsProps[]>(createCells());
+  const [tries, setTries] = useState(0);
+  const [gameOver, setGameOver] = useState(false);
+
+  const clickCell = (id: string) => {
+    const copyItems = [...items];
+    const index = copyItems.findIndex((item) => item.id === id);
+
+    if (!copyItems[index].clicked && !gameOver) {
+      copyItems[index].clicked = true;
+
+      setItems(copyItems);
+
+      let copyTries = tries;
+      copyTries++;
+      setTries(copyTries);
     }
-    const randomNumber:number = Math.floor(Math.random() * 36);
-    cells[randomNumber].hasItem = true;
-    return cells;
+
+    if (copyItems[index].hasItem) {
+      setGameOver(true);
+    }
+
+
   }
 
-  const [item, setItem] = useState(createCell())
+  const resetGame = () => {
+    setItems(createCells());
+    setTries(0);
+    setGameOver(false);
+  };
 
-  console.log(item)
-
-  console.log()
   return (
-    <div>Hello ⌛</div>
+    <div className="App">
+      <Counter tries={tries}/>
+      {gameOver && (<p>Символ найден</p>)}
+      <BoardGames
+        items={items}
+        clickCell={clickCell}
+      />
+
+      <Button resetGame={resetGame}/>
+    </div>
   )
 };
 
